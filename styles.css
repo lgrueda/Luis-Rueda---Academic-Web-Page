@@ -36,10 +36,9 @@ a:hover {
 
 /* --- Redesigned Professor Brand Header --- */
 .site-header {
-  background-color: #ffffff;
+  background-color: #16213E;
   padding: 60px 0 40px 0;
-  border-bottom: 1px solid #eaeaea;
-  border-top: 3px solid #B08D2C;
+  border-bottom: 3px solid #B08D2C;
 }
 
 .profile-block {
@@ -59,7 +58,7 @@ a:hover {
 .profile-info h1 {
   font-family: 'Inter', sans-serif;
   font-size: 34px;
-  color: #111111;
+  color: #ffffff;
   font-weight: 600;
   letter-spacing: -0.01em;
   margin-bottom: 12px;
@@ -67,10 +66,18 @@ a:hover {
 
 .profile-info p {
   font-size: 14.5px;
-  color: #555555;
+  color: #C6D0E8;
   line-height: 1.6;
   margin-bottom: 0;
   text-align: left;
+}
+
+.profile-info p a {
+  color: #9DC0F5;
+}
+
+.profile-info p a:hover {
+  color: #ffffff;
 }
 
 /* --- Modernized Navbar --- */
