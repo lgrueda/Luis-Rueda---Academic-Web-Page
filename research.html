@@ -5,46 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .research-card{
+  .research-grid{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 28px;
+  }
+  .research-tile{
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 26px;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
     align-items: start;
+    padding: 28px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .research-tile:last-child{
+    border-bottom: none;
   }
   .research-thumb-wrap{
     display: block;
   }
   .research-thumb{
     width: 100%;
-    height: 140px;
+    height: 165px;
     object-fit: cover;
     border-radius: 4px;
     border: 1px solid #e1e4e6;
     background: #f4f5f6;
     display: block;
+    transition: opacity 0.2s ease;
   }
   .research-thumb-wrap:hover .research-thumb{
-    border-color: #0044cc;
+    opacity: 0.9;
+  }
+  .research-tile-body{
+    padding-left: 0;
+  }
+  .research-tile-body h3{
+    font-family: 'Inter', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #111111;
+    margin: 0 0 10px 0;
+    padding-left: 0;
+    border-left: none;
+  }
+  .research-tile-body p{
+    font-size: 14.5px;
+    color: #555555;
+    text-align: left;
+    margin-bottom: 12px;
   }
   .view-pubs-link{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 12px;
-    font-size: 13.5px;
     font-weight: 600;
     color: #0044cc;
   }
   .view-pubs-link:hover{
     color: #002288;
-    text-decoration: underline;
   }
-  @media (max-width: 768px){
-    .research-card{
+  @media (max-width: 640px){
+    .research-tile{
       grid-template-columns: 1fr;
     }
     .research-thumb{
-      height: 180px;
+      height: 190px;
     }
   }
 </style>
@@ -78,83 +102,87 @@
 
 <div class="container main-content">
   <h2>Research Fields</h2>
-  <p style="margin-bottom: 40px; color: #555;">Our laboratory designs foundational machine learning models for multi-scale biological frameworks and computational intelligence systems. Our research activities are divided into seven core streams:</p>
+  <p style="margin-bottom: 40px; color: #555;">Our laboratory designs machine learning solutions for multi-scale biological frameworks and computational intelligence systems. Our research activities are divided into seven core streams:</p>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-1">
-      <img class="research-thumb" src="images/Nonlinear_Dimensionality_Reduction.png" alt="Manifold learning visualization used for single-cell RNA-seq analysis">
-    </a>
-    <div>
-      <h3>1. Single-Cell RNA-Seq, Genomics and Multi-Omics</h3>
-      <p>Developing robust mathematical models to identify cell-type annotations and handle transcriptomics distributions. Projects focus on pattern-aware gene selection models, manifold learning algorithms, and privacy-preserving framework clusters.</p>
-      <a class="view-pubs-link" href="publications.html#section-1">View related publications &rarr;</a>
-    </div>
-  </div>
+  <div class="research-grid">
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-2">
-      <img class="research-thumb" src="images/SEGCECOPipeline.png" alt="SEGCECO pipeline for cell-cell communication prediction">
-    </a>
-    <div>
-      <h3>2. Cell-Cell Communication and Molecular Interactions</h3>
-      <p>Formulating subgraph embedding methods to evaluate cell-to-cell communication networks. We investigate contrastive learning platforms to predict protein-protein interaction interfaces and map sequence constraints.</p>
-      <a class="view-pubs-link" href="publications.html#section-2">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-1">
+        <img class="research-thumb" src="images/Nonlinear_Dimensionality_Reduction.png" alt="Manifold learning visualization used for single-cell RNA-seq analysis">
+      </a>
+      <div class="research-tile-body">
+        <h3>Single-Cell RNA-Seq, Genomics and Multi-Omics</h3>
+        <p>Developing robust mathematical models to identify cell-type annotations and handle transcriptomics distributions. Projects focus on pattern-aware gene selection models, manifold learning algorithms, and privacy-preserving framework clusters.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-1">related publications</a>.
+      </div>
     </div>
-  </div>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-3">
-      <img class="research-thumb" src="images/Mulit-level-thresholding.png" alt="Multi-level thresholding used in biomedical image segmentation">
-    </a>
-    <div>
-      <h3>3. Biomedical Imaging and Image Analysis</h3>
-      <p>Designing lightweight graph machine learning models for nodule segmentation and tracking on computed tomography (CT) images. We implement positional convolutions, Delaunay triangulations, and superpixel partitions to decrease false positives.</p>
-      <a class="view-pubs-link" href="publications.html#section-3">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-2">
+        <img class="research-thumb" src="images/SEGCECOPipeline.png" alt="SEGCECO pipeline for cell-cell communication prediction">
+      </a>
+      <div class="research-tile-body">
+        <h3>Cell-Cell Communication and Molecular Interactions</h3>
+        <p>Formulating subgraph embedding methods to evaluate cell-to-cell communication networks. We investigate contrastive learning platforms to predict protein-protein interaction interfaces and map sequence constraints.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-2">related publications</a>.
+      </div>
     </div>
-  </div>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-4">
-      <img class="research-thumb" src="images/iSOM-GSN.JPG" alt="Self-organizing map model used in recommender system research">
-    </a>
-    <div>
-      <h3>4. Recommender Systems</h3>
-      <p>Integrating Graph Attention Networks with modern Large Language Model (LLM) agents to enhance end-to-end personalization. Additionally, we explore adversarial systems like neural network detectors for review spam filtering.</p>
-      <a class="view-pubs-link" href="publications.html#section-4">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-3">
+        <img class="research-thumb" src="images/Mulit-level-thresholding.png" alt="Multi-level thresholding used in biomedical image segmentation">
+      </a>
+      <div class="research-tile-body">
+        <h3>Biomedical Imaging and Image Analysis</h3>
+        <p>Designing lightweight graph machine learning models for nodule segmentation and tracking on computed tomography (CT) images. We implement positional convolutions, Delaunay triangulations, and superpixel partitions to decrease false positives.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-3">related publications</a>.
+      </div>
     </div>
-  </div>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-5">
-      <img class="research-thumb" src="images/NetMAHIB.jpg" alt="Network model diagram related to hypergraph neural network research">
-    </a>
-    <div>
-      <h3>5. Hypergraph Neural Networks</h3>
-      <p>Exploring structural hypergraph neural network systems to track spatial domains from single-cell transcriptomics data where relationships extend past basic pairwise connections.</p>
-      <a class="view-pubs-link" href="publications.html#section-5">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-4">
+        <img class="research-thumb" src="images/iSOM-GSN.JPG" alt="Self-organizing map model used in recommender system research">
+      </a>
+      <div class="research-tile-body">
+        <h3>Recommender Systems</h3>
+        <p>Integrating Graph Attention Networks with modern Large Language Model (LLM) agents to enhance end-to-end personalization. Additionally, we explore adversarial systems like neural network detectors for review spam filtering.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-4">related publications</a>.
+      </div>
     </div>
-  </div>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-6">
-      <img class="research-thumb" src="images/kPCA_moonpairs_dataset.png" alt="Kernel PCA pattern separation used in associative memory research">
-    </a>
-    <div>
-      <h3>6. Associative Memory Models</h3>
-      <p>Utilizing modern Hopfield neural network architectures to advance out-of-distribution (OOD) processing security, data pattern recovery, and latent prototype discovery.</p>
-      <a class="view-pubs-link" href="publications.html#section-6">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-5">
+        <img class="research-thumb" src="images/NetMAHIB.jpg" alt="Network model diagram related to hypergraph neural network research">
+      </a>
+      <div class="research-tile-body">
+        <h3>Hypergraph Neural Networks</h3>
+        <p>Exploring structural hypergraph neural network systems to track spatial domains from single-cell transcriptomics data where relationships extend past basic pairwise connections.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-5">related publications</a>.
+      </div>
     </div>
-  </div>
 
-  <div class="research-card">
-    <a class="research-thumb-wrap" href="publications.html#section-7">
-      <img class="research-thumb" src="images/BreastCancerSubtypesTree.png" alt="Breast cancer subtypes classification tree">
-    </a>
-    <div>
-      <h3>7. Cancer Research and Clinical Disease Diagnostics</h3>
-      <p>Developing multi-omic data integration pipelines to identify clinical biomarkers and mutations across colorectal, bladder, and breast cancer subtypes.</p>
-      <a class="view-pubs-link" href="publications.html#section-7">View related publications &rarr;</a>
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-6">
+        <img class="research-thumb" src="images/kPCA_moonpairs_dataset.png" alt="Kernel PCA pattern separation used in associative memory research">
+      </a>
+      <div class="research-tile-body">
+        <h3>Associative Memory Models</h3>
+        <p>Utilizing modern Hopfield neural network architectures to advance out-of-distribution (OOD) processing security, data pattern recovery, and latent prototype discovery.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-6">related publications</a>.
+      </div>
     </div>
+
+    <div class="research-tile">
+      <a class="research-thumb-wrap" href="publications.html#section-7">
+        <img class="research-thumb" src="images/BreastCancerSubtypesTree.png" alt="Breast cancer subtypes classification tree">
+      </a>
+      <div class="research-tile-body">
+        <h3>Cancer Research and Clinical Disease Diagnostics</h3>
+        <p>Developing multi-omic data integration pipelines to identify clinical biomarkers and mutations across colorectal, bladder, and breast cancer subtypes.</p>
+        Check out our <a class="view-pubs-link" href="publications.html#section-7">related publications</a>.
+      </div>
+    </div>
+
   </div>
 </div>
 
