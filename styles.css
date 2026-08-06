@@ -396,3 +396,135 @@ li {
   margin-top: 60px;
   border-top: 1px solid #eaeaea;
 }
+
+/* --- People Page: Student Tiles --- */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  margin: 24px 0 8px 0;
+}
+
+.student-tile {
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.student-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  border-color: #e1d2a8;
+}
+
+.student-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: #f4f5f6;
+}
+
+.student-avatar-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1a2a4a, #3B5BA5);
+  letter-spacing: 0.02em;
+}
+
+.student-tile-body {
+  padding: 14px 16px 18px 16px;
+}
+
+.student-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.student-role {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', 'Inter', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8A6A1E;
+  background-color: #FBF3E1;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+.student-spec {
+  font-size: 12.5px;
+  color: #555555;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.student-spec.pending {
+  color: #999999;
+  font-style: italic;
+}
+
+/* --- People Page: Alumni Lists --- */
+.alumni-section {
+  margin-top: 8px;
+}
+
+.alumni-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  margin-top: 8px;
+}
+
+.alumni-columns h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.alumni-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.alumni-list li {
+  font-size: 13.5px;
+  color: #444444;
+  padding: 7px 0;
+  border-bottom: 1px solid #f1f3f5;
+  margin-bottom: 0;
+}
+
+.alumni-list li:last-child {
+  border-bottom: none;
+}
+
+.alumni-list .alum-note {
+  display: block;
+  font-size: 12px;
+  color: #888888;
+  margin-top: 2px;
+}
+
+@media (max-width: 600px) {
+  .people-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}
